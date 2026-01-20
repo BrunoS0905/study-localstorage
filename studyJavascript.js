@@ -5,7 +5,8 @@ let textoSalvo = document.getElementById("savedNames")
 //Cria nova <li>
 function criarLi(texto) {
     const li = document.createElement("li");
-    li.textContent = texto;
+    li.textContent = texto.nome;
+    li.dataset.id = texto.id; 
     textoSalvo.appendChild(li);
 }
 
@@ -20,11 +21,16 @@ function save() {
     const nomes = input.value.trim();
     if (nomes === "") return input.focus();
 
-    listaItens.push(nomes)
+     const nomeId = {
+        id: crypto.randomUUID(), 
+        nome: nomes
+    };
+
+    listaItens.push(nomeId)
 
     localStorage.setItem('itens', JSON.stringify(listaItens))
 
-    criarLi(nomes);
+    criarLi(nomeId);
 
     input.value = "";
     input.focus();
