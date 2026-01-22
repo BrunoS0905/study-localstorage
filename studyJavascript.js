@@ -1,6 +1,6 @@
-let input = document.getElementById("inputName");
-let botao = document.getElementById("btnAdd")
-let textoSalvo = document.getElementById("savedNames")
+const input = document.getElementById("inputName");
+const botao = document.getElementById("btnAdd")
+const textoSalvo = document.getElementById("savedNames")
 
 //Cria nova <li>
 function criarLi(texto) {
